@@ -24,9 +24,12 @@ class AppTheme {
       primary: AppColors.primary,
     );
 
-    final roundedBorder = OutlineInputBorder(
+    // Kolom input bergaya "filled": kotak putih membulat tanpa garis tepi,
+    // sehingga label (mis. "Nama lengkap") naik ke bagian atas DALAM kotak,
+    // bukan menimpa garis tepi seperti pada OutlineInputBorder.
+    final roundedBorder = UnderlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: AppColors.border),
+      borderSide: BorderSide.none,
     );
 
     return ThemeData(
@@ -51,8 +54,15 @@ class AppTheme {
             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: roundedBorder,
         enabledBorder: roundedBorder,
+        // Saat kolom diisi, muncul garis biru di bagian bawah kotak.
         focusedBorder: roundedBorder.copyWith(
           borderSide: const BorderSide(color: AppColors.primary, width: 2),
+        ),
+        errorBorder: roundedBorder.copyWith(
+          borderSide: const BorderSide(color: Colors.red),
+        ),
+        focusedErrorBorder: roundedBorder.copyWith(
+          borderSide: const BorderSide(color: Colors.red, width: 2),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
