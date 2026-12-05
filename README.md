@@ -123,7 +123,7 @@ firestore.rules                       aturan keamanan Firestore
 
 ### 2. Clone & install dependency
 ```bash
-git clone https://github.com/[username]/lapor_kampus.git
+git clone https://github.com/Zulsyifa10/lapor_kampus.git
 cd lapor_kampus
 flutter pub get
 ```
@@ -181,7 +181,28 @@ flutter test
 |-------------------|--------------|-------------------|
 | ![](docs/screenshots/detail.png) | ![](docs/screenshots/laporan_saya.png) | ![](docs/screenshots/dashboard.png) |
 
-> Simpan screenshot hasil `flutter run` ke folder `docs/screenshots/` dengan nama file di atas.
+## ✅ Hasil Pengujian
+
+Diuji di **OPPO A5i (Android 14)**.
+
+| Jenis | Jumlah | Hasil |
+|-------|--------|-------|
+| Black-box testing (skenario fungsional) | 28 skenario | ✅ Semua berhasil |
+| Unit test (`flutter test`) | 25 test | ✅ `All tests passed!` |
+
+Bug yang ditemukan selama pengujian dan perbaikannya:
+
+| No | Bug | Perbaikan | Commit |
+|----|-----|-----------|--------|
+| 1 | Akun admin masih menampilkan NIM | NIM hanya ditampilkan untuk mahasiswa | [`deaa41d`](https://github.com/Zulsyifa10/lapor_kampus/commit/deaa41d99b044205f0b99b94d2f2ee349854e60d) |
+| 2 | NIM berhuruf (mis. `22A10001`) ditolak | Validasi NIM menerima huruf dan angka | [`deaa41d`](https://github.com/Zulsyifa10/lapor_kampus/commit/deaa41d99b044205f0b99b94d2f2ee349854e60d) |
+| 3 | Label kolom input terpotong garis tepi | Gaya kolom input diubah menjadi *filled* | [`2c56200`](https://github.com/Zulsyifa10/lapor_kampus/commit/2c5620080969d879eb1da57a78df1027697fc15a) |
+
+Rincian skenario: [`docs/PENGUJIAN.md`](docs/PENGUJIAN.md).
+
+## 🚀 Rilis
+
+Versi terbaru: **v1.0.0** — lihat [Releases](https://github.com/Zulsyifa10/lapor_kampus/releases) dan [`CHANGELOG.md`](CHANGELOG.md).
 
 ## 📚 Dokumentasi Lain
 - [Pembagian tugas](docs/PEMBAGIAN_TUGAS.md)
